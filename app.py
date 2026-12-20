@@ -1,7 +1,7 @@
 import streamlit as st
 import google.generativeai as genai
 genai.configure(api_key=st.secrets['GEMINI_API_KEY'])
-model=genai.GenerativeModel('gemini-3.5-flash')
+model=genai.GenerativeModel('gemini-3.8-flash')
 st.title('Real AI APP - Day 14')
 prompt=st.text_input('Ask me anything:')
 if st.button('Ask AI'):
