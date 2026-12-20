@@ -1,7 +1,6 @@
 import streamlit as st
-import google.generativeai as genai
-genai.configure(api_key=st.secrets['GEMINI_API_KEY'])
-model=genai.GenerativeModel('gemini-2.5-flash')
+from google import genai
+client=genai.Client(api_key=st.secrets['GEMINI_API_KEY'])
 st.title('Real AI APP - Day 14')
 prompt=st.text_input('Ask me anything:')
 if st.button('Ask AI'):
@@ -9,5 +8,5 @@ if st.button('Ask AI'):
     st.warning('Type a Question First!')
   else:
     with st.spinner('AI is thinking..'):
-      response=model.generate_content(prompt)
-      print(response.text)
+      response=client.models.generate_content(model='gemini-3.8-flash',contents=prompt)
+      st.success(response.text)
